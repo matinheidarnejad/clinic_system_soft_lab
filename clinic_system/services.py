@@ -15,7 +15,7 @@ class ClinicBillingCalculator:
     @classmethod
     def generate_invoice(cls, doctor: DoctorProfile, patient: PatientProfile, appointment: MedicalAppointment) -> ConsultationInvoice:
         subtotal = doctor.base_consultation_fee + appointment.diagnostic_procedure_fees + cls.CLINIC_ADMIN_FEE
-        discount = 0.0
+        discount = 15.0
 
         if patient.has_insurance_coverage:
             discount = subtotal * patient.insurance_discount_ratio
