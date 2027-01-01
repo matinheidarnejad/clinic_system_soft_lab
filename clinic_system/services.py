@@ -1,5 +1,5 @@
 from typing import Dict, List, Set
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from exceptions import (
     ValidationError, DoctorQuotaExceededError,
     AppointmentCollisionError, InvalidAppointmentStateError
@@ -10,7 +10,7 @@ from models import (
 )
 
 class ClinicBillingCalculator:
-    CLINIC_ADMIN_FEE = 10.0
+    CLINIC_ADMIN_FEE = 15.0
 
     @classmethod
     def generate_invoice(cls, doctor: DoctorProfile, patient: PatientProfile, appointment: MedicalAppointment) -> ConsultationInvoice:
@@ -59,7 +59,6 @@ class AppointmentSchedulingManager:
         if not doctor.is_active:
             raise ValidationError(f"Dr. {doctor.full_name} is currently inactive.")
 
-        # Quota check
         target_date = start_time.date()
         daily_count = sum(
             1 for a in self.appointments
@@ -71,7 +70,6 @@ class AppointmentSchedulingManager:
 
         new_end_time = start_time + timedelta(minutes=duration_minutes)
 
-        # Time collision check: start1 < end2 and start2 < end1
         for existing in self.appointments:
             if existing.doctor_id == doctor_id and existing.status in {AppointmentStatus.SCHEDULED, AppointmentStatus.CONFIRMED}:
                 collision = (start_time < existing.end_time) and (existing.scheduled_time < new_end_time)
