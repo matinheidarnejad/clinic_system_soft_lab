@@ -9,7 +9,7 @@ class MedicalSpecialty(Enum):
     CARDIOLOGY = "cardiology"
     DERMATOLOGY = "dermatology"
     PEDIATRICS = "pediatrics"
-    ORTHOPEDICS = "orthopedics"
+    ORTHOPEDICS = "orthopedics" #here i changed 
 
 class AppointmentStatus(Enum):
     SCHEDULED = "scheduled"
