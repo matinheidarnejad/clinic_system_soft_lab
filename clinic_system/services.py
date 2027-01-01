@@ -11,16 +11,27 @@ from models import (
 
 class ClinicBillingCalculator:
     CLINIC_ADMIN_FEE = 15.0
+    MAX_INSURANCE_RATIO = 0.80
 
     @classmethod
     def generate_invoice(cls, doctor: DoctorProfile, patient: PatientProfile, appointment: MedicalAppointment) -> ConsultationInvoice:
-        subtotal = doctor.base_consultation_fee + appointment.diagnostic_procedure_fees + cls.CLINIC_ADMIN_FEE
-        discount = 15.0
+        subtotal = (
+            doctor.base_consultation_fee
+            + appointment.diagnostic_procedure_fees
+            + cls.CLINIC_ADMIN_FEE
+        )
+
+        discount = 0.0
 
         if patient.has_insurance_coverage:
-            discount = subtotal * patient.insurance_discount_ratio
+            ratio = min(
+                patient.insurance_discount_ratio,
+                cls.MAX_INSURANCE_RATIO
+            )
+            discount = subtotal * ratio
 
         payable = max(0.0, subtotal - discount)
+
         return ConsultationInvoice(
             appointment_id=appointment.id,
             doctor_fee=doctor.base_consultation_fee,
