@@ -9,6 +9,7 @@ class MedicalSpecialty(Enum):
     CARDIOLOGY = "cardiology"
     DERMATOLOGY = "dermatology"
     PEDIATRICS = "pediatrics"
+    ORTHOPEDICS = "orthopedics"
 
 class AppointmentStatus(Enum):
     SCHEDULED = "scheduled"
