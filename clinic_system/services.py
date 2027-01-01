@@ -97,3 +97,6 @@ class AppointmentSchedulingManager:
                 f"Cannot advance appointment from {appt.status.value} to {next_status.value}."
             )
         appt.status = next_status
+
+    def cancel_appointment(self, appointment_id: str) -> None:
+        self.update_appointment_status(appointment_id, AppointmentStatus.CANCELLED)
